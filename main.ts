@@ -65,6 +65,8 @@ await runBars({
     if (state.warmingUp || bar === undefined) return [];
     const held = state.positions.get(SYMBOL);
     const close = closes[closes.length - 1]!;
+    // Guard: a corrupt bar must never drive an order.
+    if (!Number.isFinite(close) || close <= 0) return [];
     const scoredBar = state.seq - state.warmupBars;
 
     // --- Exit: TP / hard stop / time exit, whole position. ---
